@@ -22,7 +22,7 @@ export function OptimizationCard({
             <p className="mt-2 text-sm text-[color:var(--muted)]">{meta.description}</p>
           </div>
           <span className="text-sm text-[color:var(--muted)]">
-            {category.optimized}/{category.applicable} optimized
+            {category.optimized}/{category.applicable} ottimizzate
           </span>
         </div>
         <div className="mt-6 h-1 overflow-hidden rounded-full bg-white/10">
