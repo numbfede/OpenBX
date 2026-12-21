@@ -57,6 +57,7 @@ export function SettingsScreen() {
           Esporta log
         </GlassButton>
       </Group>
+      <p className="text-center text-xs text-[color:var(--faint)]">OpenBX {__APP_VERSION__}</p>
     </div>
   );
 }
@@ -82,7 +83,7 @@ function Toggle({
   return (
     <button className="flex w-full items-center justify-between text-left" onClick={() => onChange(!checked)}>
       <span>{label}</span>
-      <span className={`h-6 w-11 rounded-full p-0.5 transition ${checked ? "bg-cream" : "bg-white/15"}`}>
+      <span className={`h-6 w-11 rounded-full p-0.5 transition ${checked ? "bg-cream" : "bg-ink/20 ring-1 ring-inset ring-ink/25"}`}>
         <span className={`block h-5 w-5 rounded-full bg-canvas transition ${checked ? "translate-x-5" : ""}`} />
       </span>
     </button>

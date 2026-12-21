@@ -56,6 +56,7 @@ interface AppState {
   lastError: { title: string; body: string; details?: string } | null;
   toasts: ToastItem[];
   busy: boolean;
+  gameMode: GameModePreset | null;
   setScreen: (screen: ScreenId) => void;
   setOverlay: (overlay: OverlayId) => void;
   openTweak: (tweak: TweakState) => void;
@@ -115,6 +116,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   resumeOptimize: false,
   optimizeProgress: null,
   lastResult: null,
+  gameMode: readGameMode(),
   lastError: null,
   toasts: [],
   busy: false,
@@ -287,7 +289,8 @@ export const useAppStore = create<AppState>((set, get) => ({
     try {
       const result = await api.applyGameMode(preset);
       const [scan, backups] = await Promise.all([api.scan(), api.listBackups()]);
-      set({ lastResult: result, scan, backups, overlay: "result", busy: false });
+      saveGameMode(preset);
+      set({ lastResult: result, scan, backups, overlay: "result", busy: false, gameMode: preset });
     } catch (error) {
       set({
         busy: false,
@@ -417,3 +420,23 @@ export const useAppStore = create<AppState>((set, get) => ({
 
   dismissUpdate: () => set({ updateDismissed: true }),
 }));
+
+const GAME_MODE_KEY = "openbx.gameMode";
+const GAME_MODES: GameModePreset[] = ["competitive", "balanced", "streaming", "default"];
+
+function readGameMode(): GameModePreset | null {
+  try {
+    const value = localStorage.getItem(GAME_MODE_KEY) as GameModePreset | null;
+    return value && GAME_MODES.includes(value) ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveGameMode(preset: GameModePreset) {
+  try {
+    localStorage.setItem(GAME_MODE_KEY, preset);
+  } catch {
+    // solo comodità: se lo storage non c'è, la modalità attiva non viene ricordata
+  }
+}
