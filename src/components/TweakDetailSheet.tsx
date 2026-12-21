@@ -5,6 +5,8 @@ import { GlassCard } from "./GlassCard";
 import { Modal } from "./Modal";
 import { StatusBadge } from "./StatusBadge";
 
+const RISK_IT: Record<string, string> = { low: "basso", medium: "medio", high: "alto" };
+
 export function TweakDetailSheet({
   tweak,
   developerMode,
@@ -30,14 +32,14 @@ export function TweakDetailSheet({
             label={tweak.optimized ? "Ottimizzata" : tweak.applicable ? (tweak.countsTowardScore ? "Disponibile" : "Opzionale") : "Non applicabile"}
           />
         </div>
-        <Section title="WHAT?" body={tweak.what} />
-        <Section title="WHY?" body={tweak.why} />
+        <Section title="COSA FA?" body={tweak.what} />
+        <Section title="PERCHÉ?" body={tweak.why} />
         <div className="mt-5 grid grid-cols-2 gap-3 text-sm">
-          <Meta label="RISK" value={tweak.risk} />
-          <Meta label="REVERSIBLE?" value={tweak.reversible ? "Yes" : "No"} />
+          <Meta label="RISCHIO" value={RISK_IT[tweak.risk] ?? tweak.risk} />
+          <Meta label="REVERSIBILE?" value={tweak.reversible ? "Sì" : "No"} />
         </div>
         <div className="mt-5">
-          <p className="text-[11px] uppercase tracking-[0.18em] text-[color:var(--faint)]">SOURCE</p>
+          <p className="text-[11px] uppercase tracking-[0.18em] text-[color:var(--faint)]">FONTE</p>
           <div className="mt-2 flex flex-col gap-2">
             {tweak.sources.map((source) => (
               <button

@@ -10,14 +10,14 @@ import { useAppStore } from "../store/useAppStore";
 import { plural } from "../utils/format";
 
 const STEP_COPY: Record<string, string> = {
-  scanning: "Scanning...",
-  backup: "Creating backup...",
-  windows: "Optimizing Windows...",
-  gaming: "Optimizing gaming...",
-  startup: "Optimizing startup...",
-  verifying: "Verifying changes...",
-  done: "DONE",
-  failed: "Something went wrong",
+  scanning: "Controllo del PC…",
+  backup: "Creo il backup…",
+  windows: "Ottimizzo Windows…",
+  gaming: "Ottimizzo il gaming…",
+  startup: "Ottimizzo l’avvio…",
+  verifying: "Verifico le modifiche…",
+  done: "FATTO",
+  failed: "Qualcosa è andato storto",
 };
 
 export function Overlays() {
@@ -110,13 +110,13 @@ export function Overlays() {
   }
 
   if (overlay === "result" && lastResult) {
-    const ready = lastResult.scoreAfter >= lastResult.scoreBefore;
+    const ready = lastResult.scoreAfter >= 100;
     return (
       <Modal>
         <GlassCard padding="lg" className="text-center">
           <p className="text-[11px] uppercase tracking-[0.2em] text-[color:var(--faint)]">Risultato</p>
           <h2 className="mt-4 text-4xl font-medium tracking-tight">
-            {ready ? "YOUR PC IS READY" : "Operazione completata"}
+            {ready ? "IL TUO PC È PRONTO" : "Operazione completata"}
           </h2>
           <p className="mt-3 text-[15px] text-[color:var(--muted)]">
             {lastResult.applied > 0
@@ -134,7 +134,7 @@ export function Overlays() {
             </div>
           </div>
           <div className="mt-8 text-left">
-            <p className="text-[11px] uppercase tracking-[0.16em] text-[color:var(--faint)]">WHAT WE CHANGED</p>
+            <p className="text-[11px] uppercase tracking-[0.16em] text-[color:var(--faint)]">COSA ABBIAMO CAMBIATO</p>
             <p className="mt-2 text-sm text-[color:var(--muted)]">
               {plural(lastResult.changes.length, "optimization", "optimizations")}
             </p>
@@ -143,7 +143,7 @@ export function Overlays() {
             </GlassButton>
           </div>
           <GlassButton className="mt-6 w-full" size="lg" onClick={() => setOverlay(null)}>
-            DONE
+            FATTO
           </GlassButton>
         </GlassCard>
       </Modal>
@@ -156,13 +156,13 @@ export function Overlays() {
         <GlassCard padding="lg">
           <div className="grid grid-cols-2 gap-6">
             <div className="text-center">
-              <p className="text-[11px] uppercase tracking-[0.16em] text-[color:var(--faint)]">BEFORE</p>
+              <p className="text-[11px] uppercase tracking-[0.16em] text-[color:var(--faint)]">PRIMA</p>
               <div className="mt-4 flex justify-center">
                 <ScoreRing score={lastResult.scoreBefore} size={180} />
               </div>
             </div>
             <div className="text-center">
-              <p className="text-[11px] uppercase tracking-[0.16em] text-[color:var(--faint)]">AFTER</p>
+              <p className="text-[11px] uppercase tracking-[0.16em] text-[color:var(--faint)]">DOPO</p>
               <div className="mt-4 flex justify-center">
                 <ScoreRing score={lastResult.scoreAfter} size={180} />
               </div>
@@ -179,7 +179,7 @@ export function Overlays() {
             ))}
           </div>
           <GlassButton className="mt-6 w-full" variant="secondary" onClick={() => setOverlay(null)}>
-            DONE
+            FATTO
           </GlassButton>
         </GlassCard>
       </Modal>
@@ -205,7 +205,7 @@ export function Overlays() {
       <ConfirmationDialog
         title="Ottimizzare il PC?"
         body="Creiamo prima un backup. Poi applichiamo solo le modifiche sicure e compatibili con questo computer."
-        confirmLabel="OPTIMIZE MY PC"
+        confirmLabel="OTTIMIZZA IL PC"
         onConfirm={() => void runOptimize()}
         onCancel={() => setOverlay(null)}
       />
@@ -215,9 +215,9 @@ export function Overlays() {
   if (overlay === "confirm-restore") {
     return (
       <ConfirmationDialog
-        title="RESTORE MY PC"
+        title="RIPRISTINA IL PC"
         body="Il PC tornerà alle impostazioni precedenti all’ottimizzazione."
-        confirmLabel="RESTORE MY PC"
+        confirmLabel="RIPRISTINA IL PC"
         danger
         onConfirm={() => void runRestore()}
         onCancel={() => setOverlay(null)}
@@ -228,9 +228,9 @@ export function Overlays() {
   if (overlay === "confirm-safemode") {
     return (
       <ConfirmationDialog
-        title="Disattivare Safe Mode?"
-        body="Safe Mode applica solo modifiche reversibili e a basso rischio. Disattivarlo è per utenti esperti."
-        confirmLabel="Disattiva Safe Mode"
+        title="Disattivare la Modalità sicura?"
+        body="La Modalità sicura applica solo modifiche reversibili e a basso rischio. Disattivarlo è per utenti esperti."
+        confirmLabel="Disattiva Modalità sicura"
         danger
         onConfirm={() => {
           void updateSettings({ safeMode: false }, { allowDisableSafeMode: true });

@@ -15,14 +15,14 @@ export function HomeScreen() {
 
   return (
     <div className="mx-auto flex min-h-full max-w-[720px] flex-col items-center justify-center py-8">
-      <p className="text-[11px] uppercase tracking-[0.22em] text-[color:var(--faint)]">( 01 ) — PC Status</p>
+      <p className="text-[11px] uppercase tracking-[0.22em] text-[color:var(--faint)]">( 01 ) — Stato del PC</p>
       <div className="mt-8">
         <ScoreRing score={scan?.score ?? null} />
       </div>
       <p className="mt-8 text-sm text-[color:var(--muted)]">
         {scan
           ? `Abbiamo controllato ${plural(scan.applicable, "impostazione Windows", "impostazioni Windows")}. Non è un aumento di FPS.`
-          : "Premi OPTIMIZE dopo il controllo del PC."}
+          : "Premi OTTIMIZZA dopo il controllo del PC."}
       </p>
       {scan ? (
         <div className="mt-3 flex gap-6 text-sm">
@@ -36,7 +36,7 @@ export function HomeScreen() {
         disabled={busy || !scan || scan.pending === 0}
         onClick={() => requestOptimize()}
       >
-        OPTIMIZE MY PC
+        OTTIMIZZA IL PC
       </GlassButton>
       <div className="mt-4 flex gap-3">
         <GlassButton variant="ghost" onClick={() => void refreshScan()}>
@@ -44,7 +44,7 @@ export function HomeScreen() {
         </GlassButton>
         {backups.length > 0 ? (
           <GlassButton variant="ghost" onClick={() => setScreen("restore")}>
-            RESTORE
+            RIPRISTINA
           </GlassButton>
         ) : null}
       </div>

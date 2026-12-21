@@ -190,7 +190,7 @@ export const useAppStore = create<AppState>((set, get) => ({
       set({
         ready: true,
         lastError: {
-          title: "Something went wrong",
+          title: "Qualcosa è andato storto",
           body: "Windows non ha permesso di leggere lo stato del PC.",
           details: error instanceof Error ? error.message : String(error),
         },
@@ -222,7 +222,7 @@ export const useAppStore = create<AppState>((set, get) => ({
       overlay: "optimize",
       pendingOptimizeIds: undefined,
       resumeOptimize: false,
-      optimizeProgress: { step: "scanning", message: "Scanning...", current: 0, total: 1 },
+      optimizeProgress: { step: "scanning", message: "Controllo del PC…", current: 0, total: 1 },
       busy: true,
     });
     const unlisten = await onOptimizeProgress((event) => set({ optimizeProgress: event }));
@@ -241,7 +241,7 @@ export const useAppStore = create<AppState>((set, get) => ({
         busy: false,
         overlay: "error",
         lastError: {
-          title: "Something went wrong",
+          title: "Qualcosa è andato storto",
           body: "Windows non ha permesso di modificare questa impostazione.",
           details: error instanceof Error ? error.message : String(error),
         },
@@ -273,7 +273,7 @@ export const useAppStore = create<AppState>((set, get) => ({
         busy: false,
         overlay: "error",
         lastError: {
-          title: "Something went wrong",
+          title: "Qualcosa è andato storto",
           body: "Non è stato possibile ripristinare le impostazioni precedenti.",
           details: error instanceof Error ? error.message : String(error),
         },
@@ -293,7 +293,7 @@ export const useAppStore = create<AppState>((set, get) => ({
         busy: false,
         overlay: "error",
         lastError: {
-          title: "Something went wrong",
+          title: "Qualcosa è andato storto",
           body: "Windows non ha permesso di cambiare la modalità di gioco.",
           details: error instanceof Error ? error.message : String(error),
         },
@@ -332,7 +332,7 @@ export const useAppStore = create<AppState>((set, get) => ({
         busy: false,
         overlay: "error",
         lastError: {
-          title: "Something went wrong",
+          title: "Qualcosa è andato storto",
           body: "Non è stato possibile ottimizzare questo gioco.",
           details: error instanceof Error ? error.message : String(error),
         },

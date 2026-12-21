@@ -18,12 +18,12 @@ export function GameCard({
         <div className="mt-3">
           <StatusBadge
             tone={game.optimized ? "ready" : "warn"}
-            label={game.optimized ? "Optimized" : "Da ottimizzare"}
+            label={game.optimized ? "Ottimizzato" : "Da ottimizzare"}
           />
         </div>
       </div>
       <GlassButton disabled={!game.applicable || game.optimized} onClick={onOptimize}>
-        OPTIMIZE
+        OTTIMIZZA
       </GlassButton>
     </GlassCard>
   );

@@ -5,13 +5,13 @@ import type { GameModePreset } from "../services/types";
 const presets: { id: GameModePreset; title: string; body: string; kicker: string }[] = [
   {
     id: "competitive",
-    title: "Competitive",
+    title: "Competitiva",
     body: "Massima priorità a performance e meno overlay. Non forziamo lo scheduling GPU accelerato: su alcuni giochi aumenta lo stutter.",
     kicker: "( 01 )",
   },
   {
     id: "balanced",
-    title: "Balanced",
+    title: "Bilanciata",
     body: "Performance + utilizzo normale del PC.",
     kicker: "( 02 )",
   },
@@ -23,7 +23,7 @@ const presets: { id: GameModePreset; title: string; body: string; kicker: string
   },
   {
     id: "default",
-    title: "Default",
+    title: "Predefinita",
     body: "Ripristina le impostazioni Windows normali.",
     kicker: "( 04 )",
   },
@@ -35,10 +35,10 @@ export function GameModeScreen() {
 
   return (
     <div className="mx-auto max-w-3xl py-8">
-      <p className="text-[11px] uppercase tracking-[0.22em] text-[color:var(--faint)]">( 03 ) — Game Mode</p>
-      <h2 className="mt-3 text-4xl font-medium tracking-tight">GAME MODE</h2>
+      <p className="text-[11px] uppercase tracking-[0.22em] text-[color:var(--faint)]">( 03 ) — Modalità gioco</p>
+      <h2 className="mt-3 text-4xl font-medium tracking-tight">MODALITÀ GIOCO</h2>
       <p className="mt-3 max-w-xl text-[15px] text-[color:var(--muted)]">
-        Quattro scelte. Competitive spegne Game Bar e non attiva HAGS. Non è un pacchetto FPS.
+        Quattro scelte. Competitiva spegne Game Bar e non attiva HAGS. Non è un pacchetto FPS.
       </p>
       <div className="mt-8 grid gap-3 sm:grid-cols-2">
         {presets.map((preset) => (

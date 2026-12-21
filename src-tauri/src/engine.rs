@@ -65,7 +65,7 @@ pub fn optimize(app: &AppHandle, tweak_ids: Option<Vec<String>>, kind: BackupKin
     let ctx = collect_system_info();
     let modules = all_modules();
     let before = scan();
-    emit(app, "scanning", "Scanning...", 0, 1, None);
+    emit(app, "scanning", "Controllo del PC…", 0, 1, None);
 
     let selected: Vec<&Box<dyn TweakModule>> = modules
         .iter()
@@ -87,7 +87,7 @@ pub fn optimize(app: &AppHandle, tweak_ids: Option<Vec<String>>, kind: BackupKin
         .collect();
 
     if selected.is_empty() {
-        emit(app, "done", "DONE", 1, 1, None);
+        emit(app, "done", "FATTO", 1, 1, None);
         return Ok(OptimizeResult {
             backup_id: None,
             applied: 0,
@@ -100,7 +100,7 @@ pub fn optimize(app: &AppHandle, tweak_ids: Option<Vec<String>>, kind: BackupKin
         });
     }
 
-    emit(app, "backup", "Creating backup...", 0, selected.len() as u32, None);
+    emit(app, "backup", "Creo il backup…", 0, selected.len() as u32, None);
     let mut snapshots = Vec::new();
     let mut changes = Vec::new();
     let mut applied = 0;
@@ -116,7 +116,7 @@ pub fn optimize(app: &AppHandle, tweak_ids: Option<Vec<String>>, kind: BackupKin
         };
         match module.apply(&ctx, &mut snapshot) {
             Ok(()) => {
-                emit(app, "verifying", "Verifying changes...", index as u32 + 1, total, Some(module.id()));
+                emit(app, "verifying", "Verifico le modifiche…", index as u32 + 1, total, Some(module.id()));
                 let ok = module.verify(&ctx);
                 if ok {
                     applied += 1;
@@ -171,7 +171,7 @@ pub fn optimize(app: &AppHandle, tweak_ids: Option<Vec<String>>, kind: BackupKin
     };
 
     let after = scan();
-    emit(app, "done", "DONE", total, total, None);
+    emit(app, "done", "FATTO", total, total, None);
     Ok(OptimizeResult {
         backup_id,
         applied,
@@ -223,7 +223,7 @@ pub fn restore(app: &AppHandle, backup_id: &str) -> AppResult<OptimizeResult> {
     }
 
     let after = scan();
-    emit(app, "done", "DONE", total, total, None);
+    emit(app, "done", "FATTO", total, total, None);
     Ok(OptimizeResult {
         backup_id: Some(backup_id.into()),
         applied,
@@ -270,9 +270,9 @@ fn step_for(category: CategoryId) -> &'static str {
 
 fn message_for(category: CategoryId) -> &'static str {
     match category {
-        CategoryId::Gaming => "Optimizing gaming...",
-        CategoryId::Startup => "Optimizing startup...",
-        _ => "Optimizing Windows...",
+        CategoryId::Gaming => "Ottimizzo il gaming…",
+        CategoryId::Startup => "Ottimizzo l’avvio…",
+        _ => "Ottimizzo Windows…",
     }
 }
 

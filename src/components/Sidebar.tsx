@@ -3,7 +3,7 @@ import type { ScreenId } from "../services/types";
 const items: { id: ScreenId; label: string }[] = [
   { id: "home", label: "Home" },
   { id: "categories", label: "Categorie" },
-  { id: "gamemode", label: "Game Mode" },
+  { id: "gamemode", label: "Modalità gioco" },
   { id: "games", label: "Giochi" },
   { id: "restore", label: "Ripristina" },
   { id: "settings", label: "Impostazioni" },
