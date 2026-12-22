@@ -17,12 +17,12 @@ export function SettingsScreen() {
         <p className="text-[11px] uppercase tracking-[0.22em] text-[color:var(--faint)]">( 06 ) — Settings</p>
         <h2 className="mt-3 text-4xl font-medium tracking-tight">Impostazioni</h2>
       </div>
-      <Group title="General">
-        <Toggle label="Start with Windows" checked={settings.startWithWindows} onChange={(startWithWindows) => void updateSettings({ startWithWindows })} />
-        <Toggle label="Minimize to tray" checked={settings.minimizeToTray} onChange={(minimizeToTray) => void updateSettings({ minimizeToTray })} />
-        <Toggle label="Notifications" checked={settings.notifications} onChange={(notifications) => void updateSettings({ notifications })} />
-        <Toggle label="Check for updates on GitHub" checked={settings.checkForUpdates} onChange={(checkForUpdates) => void updateSettings({ checkForUpdates })} />
-        <Row label="Theme">
+      <Group title="Generale">
+        <Toggle label="Avvia con Windows" checked={settings.startWithWindows} onChange={(startWithWindows) => void updateSettings({ startWithWindows })} />
+        <Toggle label="Riduci nell’area di notifica" checked={settings.minimizeToTray} onChange={(minimizeToTray) => void updateSettings({ minimizeToTray })} />
+        <Toggle label="Notifiche" checked={settings.notifications} onChange={(notifications) => void updateSettings({ notifications })} />
+        <Toggle label="Controlla aggiornamenti su GitHub" checked={settings.checkForUpdates} onChange={(checkForUpdates) => void updateSettings({ checkForUpdates })} />
+        <Row label="Tema">
           <div className="flex gap-2">
             {(["dark", "light"] as AppSettings["theme"][]).map((theme) => (
               <GlassButton
@@ -30,16 +30,16 @@ export function SettingsScreen() {
                 variant={settings.theme === theme ? "primary" : "secondary"}
                 onClick={() => void updateSettings({ theme })}
               >
-                {theme}
+                {theme === "dark" ? "scuro" : "chiaro"}
               </GlassButton>
             ))}
           </div>
         </Row>
       </Group>
-      <Group title="Optimization">
-        <Toggle label="Create backup automatically" checked={settings.createBackupAutomatically} onChange={(createBackupAutomatically) => void updateSettings({ createBackupAutomatically })} />
-        <Toggle label="Ask before applying changes" checked={settings.askBeforeApplying} onChange={(askBeforeApplying) => void updateSettings({ askBeforeApplying })} />
-        <Toggle label="Safe Mode" checked={settings.safeMode} onChange={(safeMode) => void updateSettings({ safeMode })} />
+      <Group title="Ottimizzazione">
+        <Toggle label="Crea backup automaticamente" checked={settings.createBackupAutomatically} onChange={(createBackupAutomatically) => void updateSettings({ createBackupAutomatically })} />
+        <Toggle label="Chiedi prima di applicare modifiche" checked={settings.askBeforeApplying} onChange={(askBeforeApplying) => void updateSettings({ askBeforeApplying })} />
+        <Toggle label="Modalità sicura" checked={settings.safeMode} onChange={(safeMode) => void updateSettings({ safeMode })} />
         {system && !system.isElevated && !system.isDev ? (
           <div className="flex items-center justify-between gap-4">
             <div>
@@ -50,13 +50,14 @@ export function SettingsScreen() {
           </div>
         ) : null}
       </Group>
-      <Group title="Advanced">
-        <Toggle label="Developer mode" checked={settings.developerMode} onChange={(developerMode) => void updateSettings({ developerMode })} />
-        <Toggle label="Show technical details" checked={settings.showTechnicalDetails} onChange={(showTechnicalDetails) => void updateSettings({ showTechnicalDetails })} />
+      <Group title="Avanzate">
+        <Toggle label="Modalità sviluppatore" checked={settings.developerMode} onChange={(developerMode) => void updateSettings({ developerMode })} />
+        <Toggle label="Mostra dettagli tecnici" checked={settings.showTechnicalDetails} onChange={(showTechnicalDetails) => void updateSettings({ showTechnicalDetails })} />
         <GlassButton variant="secondary" onClick={() => void exportLogs()}>
-          Export logs
+          Esporta log
         </GlassButton>
       </Group>
+      <p className="text-center text-xs text-[color:var(--faint)]">OpenBX {__APP_VERSION__}</p>
     </div>
   );
 }
@@ -82,7 +83,7 @@ function Toggle({
   return (
     <button className="flex w-full items-center justify-between text-left" onClick={() => onChange(!checked)}>
       <span>{label}</span>
-      <span className={`h-6 w-11 rounded-full p-0.5 transition ${checked ? "bg-cream" : "bg-white/15"}`}>
+      <span className={`h-6 w-11 rounded-full p-0.5 transition ${checked ? "bg-cream" : "bg-ink/20 ring-1 ring-inset ring-ink/25"}`}>
         <span className={`block h-5 w-5 rounded-full bg-canvas transition ${checked ? "translate-x-5" : ""}`} />
       </span>
     </button>

@@ -28,7 +28,7 @@ export function ErrorPanel({
         <p className="mt-3 text-[15px] leading-relaxed text-[color:var(--muted)]">{body}</p>
         <div className="mt-8 flex flex-wrap gap-3">
           {onRetry ? (
-            <GlassButton onClick={onRetry}>TRY AGAIN</GlassButton>
+            <GlassButton onClick={onRetry}>RIPROVA</GlassButton>
           ) : null}
           {onSkip ? (
             <GlassButton variant="secondary" onClick={onSkip}>

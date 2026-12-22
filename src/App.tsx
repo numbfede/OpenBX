@@ -15,7 +15,7 @@ import { useAppStore } from "./store/useAppStore";
 const titles = {
   home: "( 01 ) — Home",
   categories: "( 02 ) — Categorie",
-  gamemode: "( 03 ) — Game Mode",
+  gamemode: "( 03 ) — Modalità gioco",
   games: "( 04 ) — Giochi",
   restore: "( 05 ) — Ripristina",
   settings: "( 06 ) — Impostazioni",
